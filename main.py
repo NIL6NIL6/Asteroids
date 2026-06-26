@@ -19,6 +19,13 @@ def main():
     dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # Group Definition
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # Group Assignment
+    Player.containers = (updatable, drawable)
+
     # Game State Initialization
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
@@ -31,8 +38,9 @@ def main():
             pass
         screen.fill("black")
 
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        for sprite in drawable:
+            sprite.draw(screen)
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000.0
